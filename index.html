@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AH STORE | متجر الألعاب والمنتجات الرقمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / الهيدر -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-gamepad logo-icon"></i>
+                <span class="logo-text">AH STORE</span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#home" class="active"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a href="#products"><i class="fa-solid fa-border-all"></i> المنتجات</a>
+                <a href="#library" onclick="toggleLibrary()"><i class="fa-solid fa-book-open"></i> المكتبة (<span id="libraryCount">0</span>)</a>
+            </nav>
+
+            <div class="user-widgets">
+                <div class="laith-coin-badge">
+                    <i class="fa-solid fa-coins coin-icon"></i>
+                    <span id="userCoinBalance">100</span>
+                    <small>ليث كوين</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero Banner / البانر الرئيسي -->
+    <section id="home" class="hero-banner">
+        <div class="hero-content">
+            <h1 id="storeName">AH STORE</h1>
+            <p id="storeDesc">منصتك الأولى للألعاب، القصص، التصاميم والبرامج الرقمية</p>
+            <a href="#products" class="btn-primary"><i class="fa-solid fa-compass"></i> تصفح المنتجات</a>
+        </div>
+    </section>
+
+    <!-- Main Content Area / منطقة المحتوى الرئيسية -->
+    <main class="store-container">
+        
+        <!-- Search & Filter / البحث والتصنيفات -->
+        <section class="controls-section">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="ابحث باسم المنتج أو اللعبة...">
+            </div>
+
+            <div class="categories-bar" id="categoriesBar">
+                <button class="cat-btn active" data-category="all"><i class="fa-solid fa-globe"></i> الكل</button>
+                <button class="cat-btn" data-category="games"><i class="fa-solid fa-gamepad"></i> ألعاب</button>
+                <button class="cat-btn" data-category="education"><i class="fa-solid fa-graduation-cap"></i> تعليم</button>
+                <button class="cat-btn" data-category="stories"><i class="fa-solid fa-book"></i> قصص</button>
+                <button class="cat-btn" data-category="designs"><i class="fa-solid fa-palette"></i> تصاميم</button>
+                <button class="cat-btn" data-category="software"><i class="fa-solid fa-laptop-code"></i> برامج</button>
+                <button class="cat-btn" data-category="other"><i class="fa-solid fa-box-archive"></i> أخرى</button>
+            </div>
+        </section>
+
+        <!-- Products Grid / شبكة عرض المنتجات -->
+        <section id="products" class="products-section">
+            <h2 class="section-title"><i class="fa-solid fa-fire"></i> المنتجات المتاحة</h2>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <!-- Section: Library / المكتبة -->
+        <section id="librarySection" class="products-section" style="display: none; margin-top: 50px;">
+            <h2 class="section-title"><i class="fa-solid fa-book-open"></i> مكتبتك الخاصة</h2>
+            <div class="products-grid" id="libraryGrid"></div>
+        </section>
+
+    </main>
+
+    <!-- Modal: Product Details & Purchase / نافذة التفاصيل والشراء -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="store.js"></script>
+</body>
+</html>

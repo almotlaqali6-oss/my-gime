@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AH STORE | لوحة تحكم الأدمن</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: .9rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(8, 11, 18, .6);
+            border: 1px solid var(--border);
+            color: #fff;
+            border-radius: 8px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .file-drop-zone {
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(8, 11, 18, .3);
+            margin-top: 5px;
+            transition: .2s;
+        }
+
+        .file-drop-zone:hover {
+            border-color: var(--primary);
+            background: rgba(255,255,255,.04);
+        }
+
+        .file-info {
+            margin-top: 8px;
+            font-size: .78rem;
+            color: var(--text-muted);
+        }
+
+        .progress-wrap {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .progress-wrap.show {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 9px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: rgba(255,255,255,.08);
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: var(--primary);
+            transition: width .15s;
+        }
+
+        .progress-text {
+            margin-top: 6px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: .8rem;
+        }
+
+        .message-box {
+            display: none;
+            margin-bottom: 15px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: .9rem;
+        }
+
+        .message-box.show {
+            display: block;
+        }
+
+        .message-box.error {
+            color: #fecaca;
+            background: rgba(239,68,68,.12);
+            border: 1px solid rgba(239,68,68,.35);
+        }
+
+        .message-box.success {
+            color: #bbf7d0;
+            background: rgba(16,185,129,.12);
+            border: 1px solid rgba(16,185,129,.35);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: right;
+            vertical-align: middle;
+        }
+
+        th {
+            color: var(--text-muted);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .img-preview {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #111;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: .8rem;
+            font-weight: bold;
+        }
+
+        .status-visible {
+            background: rgba(16,185,129,.2);
+            color: #10b981;
+        }
+
+        .status-hidden {
+            background: rgba(239,68,68,.2);
+            color: #ef4444;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-left: 8px;
+        }
+
+        .empty-row {
+            text-align: center !important;
+            color: var(--text-muted);
+            padding: 30px !important;
+        }
+
+        @media (max-width: 700px) {
+            .admin-card {
+                padding: 16px;
+            }
+
+            .price-row {
+                flex-direction: column;
+                gap: 0 !important;
+            }
+
+            .price-row .form-group {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="main-header">
+
+    <div class="header-container">
+
+        <div class="logo">
+            <i class="fa-solid fa-user-shield logo-icon"></i>
+            <span class="logo-text">
+                لوحة إدارة AH STORE
+            </span>
+        </div>
+
+        <a href="index.html"
+           class="btn-primary"
+           style="text-decoration:none;">
+
+            <i class="fa-solid fa-store"></i>
+            العودة للمتجر
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="store-container">
+
+    <!-- إضافة منتج -->
+
+    <div class="admin-card">
+
+        <h2>
+            <i class="fa-solid fa-plus-circle"></i>
+            رفع منتج جديد
+        </h2>
+
+        <div id="messageBox"
+             class="message-box">
+        </div>
+
+
+        <form id="adminAddForm"
+              style="margin-top:15px;"
+              novalidate>
+
+
+            <!-- اسم المنتج -->
+
+            <div class="form-group">
+
+                <label for="pTitle">
+                    اسم المنتج
+                </label>
+
+                <input
+                    type="text"
+                    id="pTitle"
+                    required
+                    maxlength="120"
+                    placeholder="مثال: لعبة DOMINATION">
+
+            </div>
+
+
+            <!-- التصنيف -->
+
+            <div class="form-group">
+
+                <label for="pCategory">
+                    التصنيف
+                </label>
+
+                <select id="pCategory">
+
+                    <option value="games">
+                        🎮 ألعاب
+                    </option>
+
+                    <option value="education">
+                        📚 تعليم
+                    </option>
+
+                    <option value="stories">
+                        📖 قصص
+                    </option>
+
+                    <option value="designs">
+                        🎨 تصاميم
+                    </option>
+
+                    <option value="software">
+                        💻 برامج
+                    </option>
+
+                    <option value="other">
+                        📦 أخرى
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- صورة المنتج -->
+
+            <div class="form-group">
+
+                <label>
+                    صورة الغلاف
+                </label>
+
+                <div
+                    class="file-drop-zone"
+                    id="imgDropZone"
+                    role="button"
+                    tabindex="0">
+
+                    <i
+                        class="fa-solid fa-image"
+                        style="
+                        font-size:1.5rem;
+                        color:var(--primary);
+                        ">
+                    </i>
+
+                    <p
+                        id="imgNameDisplay"
+                        style="
+                        margin-top:5px;
+                        color:var(--text-muted);
+                        ">
+
+                        اضغط لاختيار صورة الغلاف
+
+                    </p>
+
+
+                    <input
+                        type="file"
+                        id="pImgFile"
+                        accept="image/*"
+                        required
+                        style="display:none;">
+
+                </div>
+
+                <div id="imgInfo"
+                     class="file-info">
+                </div>
+
+            </div>
+
+
+            <!-- ملف المنتج -->
+
+            <div class="form-group">
+
+                <label>
+                    ملف المنتج
+                </label>
+
+                <div
+                    class="file-drop-zone"
+                    id="gameDropZone"
+                    role="button"
+                    tabindex="0">
+
+                    <i
+                        class="fa-solid fa-file-arrow-up"
+                        style="
+                        font-size:1.5rem;
+                        color:#10b981;
+                        ">
+                    </i>
+
+                    <p
+                        id="gameFileNameDisplay"
+                        style="
+                        margin-top:5px;
+                        color:var(--text-muted);
+                        ">
+
+                        اختر ملف
+                        (.html, .htm, .pdf, .doc, .docx)
+
+                    </p>
+
+
+                    <input
+                        type="file"
+                        id="pGameFile"
+                        accept=".html,.htm,.pdf,.doc,.docx"
+                        required
+                        style="display:none;">
+
+                </div>
+
+                <div id="gameInfo"
+                     class="file-info">
+                </div>
+
+            </div>
+
+
+            <!-- الأسعار -->
+
+            <div
+                class="price-row"
+                style="
+                display:flex;
+                gap:15px;
+                ">
+
+                <div
+                    class="form-group"
+                    style="flex:1;">
+
+                    <label for="pPrice">
+                        السعر ($)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="pPrice"
+                        step="0.01"
+                        min="0"
+                        value="0"
+                        required>
+
+                </div>
+
+
+                <div
+                    class="form-group"
+                    style="flex:1;">
+
+                    <label for="pCoinPrice">
+                        السعر بليث كوين
+                    </label>
+
+                    <input
+                        type="number"
+                        id="pCoinPrice"
+                        min="0"
+                        step="1"
+                        value="0"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <!-- الوصف -->
+
+            <div class="form-group">
+
+                <label for="pDesc">
+                    وصف المنتج
+                </label>
+
+                <textarea
+                    id="pDesc"
+                    rows="3"
+                    maxlength="1000"
+                    placeholder="اكتب وصفاً مختصراً...">
+                </textarea>
+
+            </div>
+
+
+            <!-- التقدم -->
+
+            <div
+                id="progressWrap"
+                class="progress-wrap">
+
+                <div class="progress-bar">
+
+                    <div
+                        id="progressFill"
+                        class="progress-fill">
+                    </div>
+
+                </div>
+
+                <div
+                    id="progressText"
+                    class="progress-text">
+
+                    جاري تجهيز المنتج...
+
+                </div>
+
+            </div>
+
+
+            <!-- زر الإضافة -->
+
+            <button
+                id="submitButton"
+                type="submit"
+                class="btn-primary"
+                style="
+                width:100%;
+                cursor:pointer;
+                ">
+
+                <i class="fa-solid fa-upload"></i>
+
+                رفع ونشر المنتج
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- المنتجات -->
+
+    <div class="admin-card">
+
+        <h2>
+
+            <i class="fa-solid fa-list-check"></i>
+
+            إدارة المنتجات والمحتوى
+
+        </h2>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            الغلاف
+                        </th>
+
+                        <th>
+                            الاسم
+                        </th>
+
+                        <th>
+                            نوع الملف
+                        </th>
+
+                        <th>
+                            الحالة
+                        </th>
+
+                        <th>
+                            إخفاء/إظهار
+                        </th>
+
+                        <th>
+                            حذف
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="adminProductsTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+"use strict";
+
+
+/* =====================================
+   الإعدادات
+===================================== */
+
+const STORAGE_KEY = "ah_products";
+
+const MAX_PRODUCT_FILE_SIZE =
+    3 * 1024 * 1024;
+
+const MAX_IMAGE_FILE_SIZE =
+    10 * 1024 * 1024;
+
+const MAX_STORED_IMAGE_BYTES =
+    350 * 1024;
+
+
+let products = loadProducts();
+
+
+/* =====================================
+   العناصر
+===================================== */
+
+const form =
+    document.getElementById("adminAddForm");
+
+const imgFileInput =
+    document.getElementById("pImgFile");
+
+const gameFileInput =
+    document.getElementById("pGameFile");
+
+const imgDropZone =
+    document.getElementById("imgDropZone");
+
+const gameDropZone =
+    document.getElementById("gameDropZone");
+
+const submitButton =
+    document.getElementById("submitButton");
+
+const tableBody =
+    document.getElementById("adminProductsTable");
+
+
+/* =====================================
+   قراءة المنتجات
+===================================== */
+
+function loadProducts() {
+
+    try {
+
+        const raw =
+            localStorage.getItem(STORAGE_KEY);
+
+        if (!raw) {
+            return [];
+        }
+
+        const parsed =
+            JSON.parse(raw);
+
+        return Array.isArray(parsed)
+            ? parsed
+            : [];
+
+    } catch (error) {
+
+        console.error(
+            "خطأ في قراءة المنتجات:",
+            error
+        );
+
+        return [];
+
+    }
+
+}
+
+
+/* =====================================
+   حفظ المنتجات
+===================================== */
+
+function saveProducts() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(products)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "خطأ في حفظ المنتجات:",
+            error
+        );
+
+        showMessage(
+            "ما قدرنا نحفظ المنتج. غالباً مساحة التخزين ممتلئة. جرّب ملف أصغر.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+}
+
+
+/* =====================================
+   تحويل حجم الملف
+===================================== */
+
+function formatBytes(bytes) {
+
+    if (
+        !Number.isFinite(bytes) ||
+        bytes <= 0
+    ) {
+        return "0 بايت";
+    }
+
+    const units = [
+        "بايت",
+        "KB",
+        "MB",
+        "GB"
+    ];
+
+    const index = Math.min(
+        Math.floor(
+            Math.log(bytes) /
+            Math.log(1024)
+        ),
+        units.length - 1
+    );
+
+    return (
+        (bytes /
+        Math.pow(1024, index))
+        .toFixed(index ? 2 : 0)
+        + " "
+        + units[index]
+    );
+
+}
+
+
+/* =====================================
+   حماية النصوص
+===================================== */
+
+function escapeHtml(value) {
+
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* =====================================
+   الرسائل
+===================================== */
+
+function showMessage(
+    message,
+    type = "success"
+) {
+
+    const box =
+        document.getElementById(
+            "messageBox"
+        );
+
+    box.textContent = message;
+
+    box.className =
+        `message-box show ${type}`;
+
+    clearTimeout(
+        showMessage.timer
+    );
+
+    showMessage.timer =
+        setTimeout(() => {
+
+            box.classList.remove(
+                "show"
+            );
+
+        }, 6000);
+
+}
+
+
+/* =====================================
+   شريط التقدم
+===================================== */
+
+function setProgress(
+    percent,
+    text
+) {
+
+    const wrap =
+        document.getElementById(
+            "progressWrap"
+        );
+
+    const fill =
+        document.getElementById(
+            "progressFill"
+        );
+
+    const label =
+        document.getElementById(
+            "progressText"
+        );
+
+    wrap.classList.add("show");
+
+    fill.style.width =
+        `${percent}%`;
+
+    label.textContent =
+        text;
+
+}
+
+
+function hideProgress() {
+
+    document
+        .getElementById("progressWrap")
+        .classList.remove("show");
+
+}
+
+
+/* =====================================
+   حالة الزر
+===================================== */
+
+function setLoading(
+    loading
+) {
+
+    submitButton.disabled =
+        loading;
+
+    if (loading) {
+
+        submitButton.innerHTML =
+            `
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            جاري رفع المنتج...
+            `;
+
+    } else {
+
+        submitButton.innerHTML =
+            `
+            <i class="fa-solid fa-upload"></i>
+            رفع ونشر المنتج
+            `;
+
+    }
+
+}
+
+
+/* =====================================
+   امتداد الملف
+===================================== */
+
+function getExtension(
+    fileName
+) {
+
+    if (!fileName) {
+        return "";
+    }
+
+    const parts =
+        fileName.split(".");
+
+    return parts.length > 1
+        ? parts.pop().toLowerCase()
+        : "";
+
+}
+
+
+/* =====================================
+   نوع الملف
+===================================== */
+
+function getFileType(
+    fileName
+) {
+
+    const ext =
+        getExtension(fileName);
+
+    if (
+        ext === "html" ||
+        ext === "htm"
+    ) {
+        return "لعبة HTML";
+    }
+
+    if (ext === "pdf") {
+        return "PDF";
+    }
+
+    if (
+        ext === "doc" ||
+        ext === "docx"
+    ) {
+        return "Word";
+    }
+
+    return ext.toUpperCase();
+
+}
+
+
+/* =====================================
+   الملفات المسموحة
+===================================== */
+
+function isAllowedProductFile(
+    file
+) {
+
+    if (!file) {
+        return false;
+    }
+
+    const ext =
+        getExtension(file.name);
+
+    return [
+        "html",
+        "htm",
+        "pdf",
+        "doc",
+        "docx"
+    ].includes(ext);
+
+}
+
+
+/* =====================================
+   قراءة الملف
+===================================== */
+
+function readFileAsDataURL(
+    file,
+    start,
+    end,
+    text
+) {
+
+    return new Promise(
+        (resolve, reject) => {
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload = () => {
+
+                setProgress(
+                    end,
+                    text
+                );
+
+                resolve(
+                    reader.result
+                );
+
+            };
+
+
+            reader.onerror = () => {
+
+                reject(
+                    new Error(
+                        "تعذر قراءة الملف."
+                    )
+                );
+
+            };
+
+
+            reader.onprogress =
+                event => {
+
+                    if (
+                        event.lengthComputable
+                    ) {
+
+                        const ratio =
+                            event.loaded /
+                            event.total;
+
+                        const percent =
+                            start +
+                            ratio *
+                            (end - start);
+
+                        setProgress(
+                            percent,
+                            text
+                        );
+
+                    }
+
+                };
+
+
+            reader.readAsDataURL(
+                file
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   ضغط صورة الغلاف
+===================================== */
+
+function compressImage(
+    file
+) {
+
+    return new Promise(
+        (resolve, reject) => {
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                event => {
+
+                    const image =
+                        new Image();
+
+
+                    image.onload =
+                        () => {
+
+                            const maxWidth =
+                                900;
+
+                            const maxHeight =
+                                900;
+
+
+                            let width =
+                                image.width;
+
+                            let height =
+                                image.height;
+
+
+                            const ratio =
+                                Math.min(
+                                    1,
+                                    maxWidth /
+                                        width,
+                                    maxHeight /
+                                        height
+                                );
+
+
+                            width =
+                                Math.round(
+                                    width * ratio
+                                );
+
+                            height =
+                                Math.round(
+                                    height * ratio
+                                );
+
+
+                            const canvas =
+                                document
+                                .createElement(
+                                    "canvas"
+                                );
+
+
+                            canvas.width =
+                                width;
+
+                            canvas.height =
+                                height;
+
+
+                            const ctx =
+                                canvas.getContext(
+                                    "2d"
+                                );
+
+
+                            ctx.drawImage(
+                                image,
+                                0,
+                                0,
+                                width,
+                                height
+                            );
+
+
+                            let quality =
+                                0.82;
+
+
+                            let dataUrl =
+                                canvas.toDataURL(
+                                    "image/jpeg",
+                                    quality
+                                );
+
+
+                            while (
+                                dataUrl.length >
+                                MAX_STORED_IMAGE_BYTES &&
+                                quality > 0.35
+                            ) {
+
+                                quality -= 0.08;
+
+                                dataUrl =
+                                    canvas.toDataURL(
+                                        "image/jpeg",
+                                        quality
+                                    );
+
+                            }
+
+
+                            resolve(
+                                dataUrl
+                            );
+
+                        };
+
+
+                    image.onerror =
+                        () => {
+
+                            reject(
+                                new Error(
+                                    "الصورة غير صالحة."
+                                )
+                            );
+
+                        };
+
+
+                    image.src =
+                        event.target.result;
+
+                };
+
+
+            reader.onerror =
+                () => {
+
+                    reject(
+                        new Error(
+                            "تعذر قراءة الصورة."
+                        )
+                    );
+
+                };
+
+
+            reader.readAsDataURL(
+                file
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   تحديث اسم الملف
+===================================== */
+
+function updateFileName(
+    input,
+    targetId
+) {
+
+    const target =
+        document.getElementById(
+            targetId
+        );
+
+    if (
+        input.files &&
+        input.files[0]
+    ) {
+
+        target.textContent =
+            "تم اختيار: " +
+            input.files[0].name;
+
+    }
+
+}
+
+
+/* =====================================
+   عرض المنتجات
+===================================== */
+
+function renderAdminTable() {
+
+    tableBody.innerHTML = "";
+
+
+    if (!products.length) {
+
+        tableBody.innerHTML =
+            `
+            <tr>
+                <td
+                    colspan="6"
+                    class="empty-row">
+
+                    لا توجد منتجات حتى الآن.
+
+                </td>
+            </tr>
+            `;
+
+        return;
+
+    }
+
+
+    products.forEach(
+        (product, index) => {
+
+            const hidden =
+                Boolean(
+                    product.hidden
+                );
+
+
+            tableBody.insertAdjacentHTML(
+                "beforeend",
+                `
+                <tr>
+
+                    <td>
+
+                        ${
+                            product.img
+                            ?
+                            `
+                            <img
+                                src="${escapeHtml(product.img)}"
+                                class="img-preview"
+                                alt="غلاف المنتج">
+                            `
+                            :
+                            "—"
+                        }
+
+                    </td>
+
+
+                    <td>
+                        ${escapeHtml(
+                            product.title ||
+                            "بدون اسم"
+                        )}
+                    </td>
+
+
+                    <td>
+                        ${escapeHtml(
+                            getFileType(
+                                product.fileName
+                            )
+                        )}
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="status-badge ${
+                                hidden
+                                ? "status-hidden"
+                                : "status-visible"
+                            }">
+
+                            ${
+                                hidden
+                                ? "مخفي"
+                                : "ظاهر"
+                            }
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <button
+                            class="action-btn"
+                            onclick="toggleVisibility(${index})">
+
+                            <i
+                                class="fa-solid ${
+                                    hidden
+                                    ? "fa-eye"
+                                    : "fa-eye-slash"
+                                }">
+                            </i>
+
+                        </button>
+
+                    </td>
+
+
+                    <td>
+
+                        <button
+                            class="action-btn"
+                            onclick="deleteProduct(${index})">
+
+                            <i
+                                class="fa-solid fa-trash"
+                                style="color:#ef4444;">
+                            </i>
+
+                        </button>
+
+                    </td>
+
+                </tr>
+                `
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   إعادة النموذج
+===================================== */
+
+function resetFormUI() {
+
+    form.reset();
+
+
+    document.getElementById(
+        "imgNameDisplay"
+    ).textContent =
+        "اضغط لاختيار صورة الغلاف";
+
+
+    document.getElementById(
+        "gameFileNameDisplay"
+    ).textContent =
+        "اختر ملف (.html, .htm, .pdf, .doc, .docx)";
+
+
+    document.getElementById(
+        "imgInfo"
+    ).textContent = "";
+
+
+    document.getElementById(
+        "gameInfo"
+    ).textContent = "";
+
+
+    hideProgress();
+
+}
+
+
+/* =====================================
+   إضافة المنتج
+===================================== */
+
+async function handleSubmit(
+    event
+) {
+
+    event.preventDefault();
+
+
+    if (
+        submitButton.disabled
+    ) {
+        return;
+    }
+
+
+    const title =
+        document
+        .getElementById("pTitle")
+        .value
+        .trim();
+
+
+    const category =
+        document
+        .getElementById("pCategory")
+        .value;
+
+
+    const price =
+        Number(
+            document
+            .getElementById("pPrice")
+            .value
+        );
+
+
+    const coinPrice =
+        Number(
+            document
+            .getElementById("pCoinPrice")
+            .value
+        );
+
+
+    const desc =
+        document
+        .getElementById("pDesc")
+        .value
+        .trim();
+
+
+    const imgFile =
+        imgFileInput.files[0];
+
+
+    const gameFile =
+        gameFileInput.files[0];
+
+
+    /* التحقق */
+
+    if (!title) {
+
+        showMessage(
+            "اكتب اسم المنتج.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!imgFile) {
+
+        showMessage(
+            "اختر صورة الغلاف.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!gameFile) {
+
+        showMessage(
+            "اختر ملف المنتج.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !Number.isFinite(price) ||
+        price < 0
+    ) {
+
+        showMessage(
+            "السعر غير صحيح.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !Number.isFinite(coinPrice) ||
+        coinPrice < 0
+    ) {
+
+        showMessage(
+            "سعر ليث كوين غير صحيح.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        imgFile.size >
+        MAX_IMAGE_FILE_SIZE
+    ) {
+
+        showMessage(
+            "صورة الغلاف كبيرة جداً.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !isAllowedProductFile(
+            gameFile
+        )
+    ) {
+
+        showMessage(
+            "نوع الملف غير مسموح.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        gameFile.size >
+        MAX_PRODUCT_FILE_SIZE
+    ) {
+
+        showMessage(
+            "ملف المنتج أكبر من الحد المسموح.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        setLoading(true);
+
+
+        /* الصورة */
+
+        setProgress(
+            5,
+            "جاري تجهيز صورة الغلاف..."
+        );
+
+
+        const imageData =
+            await compressImage(
+                imgFile
+            );
+
+
+        /* الملف */
+
+        const gameData =
+            await readFileAsDataURL(
+                gameFile,
+                40,
+                90,
+                "جاري تجهيز ملف المنتج..."
+            );
+
+
+        /* إنشاء المنتج */
+
+        const newProduct = {
+
+            id:
+                Date.now(),
+
+            title:
+                title,
+
+            category:
+                category,
+
+            price:
+                Number(
+                    price.toFixed(2)
+                ),
+
+            coinPrice:
+                Math.floor(
+                    coinPrice
+                ),
+
+            img:
+                imageData,
+
+            gameData:
+                gameData,
+
+            fileName:
+                gameFile.name,
+
+            fileSize:
+                gameFile.size,
+
+            desc:
+                desc,
+
+            featured:
+                false,
+
+            hidden:
+                false,
+
+            createdAt:
+                new Date()
+                .toISOString()
+
+        };
+
+
+        /* إضافة المنتج */
+
+        products.unshift(
+            newProduct
+        );
+
+
+        /* الحفظ */
+
+        const saved =
+            saveProducts();
+
+
+        if (!saved) {
+
+            products.shift();
+
+            return;
+
+        }
+
+
+        /* تحديث القائمة */
+
+        renderAdminTable();
+
+
+        /* تنظيف النموذج */
+
+        resetFormUI();
+
+
+        setProgress(
+            100,
+            "تم نشر المنتج بنجاح!"
+        );
+
+
+        showMessage(
+            "تم رفع ونشر المنتج بنجاح ✅",
+            "success"
+        );
+
+
+        setTimeout(
+            hideProgress,
+            1200
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            error
+        );
+
+        showMessage(
+            error.message ||
+            "حدث خطأ أثناء إضافة المنتج.",
+            "error"
+        );
+
+    } finally {
+
+        setLoading(false);
+
+    }
+
+}
+
+
+/* =====================================
+   إخفاء / إظهار
+===================================== */
+
+function toggleVisibility(
+    index
+) {
+
+    if (
+        index < 0 ||
+        index >= products.length
+    ) {
+        return;
+    }
+
+
+    products[index].hidden =
+        !products[index].hidden;
+
+
+    if (
+        saveProducts()
+    ) {
+
+        renderAdminTable();
+
+        showMessage(
+            products[index].hidden
+            ? "تم إخفاء المنتج."
+            : "تم إظهار المنتج.",
+            "success"
+        );
+
+    }
+
+}
+
+
+/* =====================================
+   حذف المنتج
+===================================== */
+
+function deleteProduct(
+    index
+) {
+
+    if (
+        index < 0 ||
+        index >= products.length
+    ) {
+        return;
+    }
+
+
+    const product =
+        products[index];
+
+
+    const confirmed =
+        confirm(
+            `هل تريد حذف المنتج "${product.title}"؟`
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    const oldProducts =
+        [...products];
+
+
+    products.splice(
+        index,
+        1
+    );
+
+
+    if (!saveProducts()) {
+
+        products =
+            oldProducts;
+
+        renderAdminTable();
+
+        return;
+
+    }
+
+
+    renderAdminTable();
+
+
+    showMessage(
+        "تم حذف المنتج.",
+        "success"
+    );
+
+}
+
+
+/* =====================================
+   اختيار صورة
+===================================== */
+
+imgDropZone.addEventListener(
+    "click",
+    () => {
+
+        imgFileInput.click();
+
+    }
+);
+
+
+/* =====================================
+   اختيار ملف
+===================================== */
+
+gameDropZone.addEventListener(
+    "click",
+    () => {
+
+        gameFileInput.click();
+
+    }
+);
+
+
+/* =====================================
+   تغيير الصورة
+===================================== */
+
+imgFileInput.addEventListener(
+    "change",
+    () => {
+
+        updateFileName(
+            imgFileInput,
+            "imgNameDisplay"
+        );
+
+
+        const file =
+            imgFileInput.files[0];
+
+
+        document.getElementById(
+            "imgInfo"
+        ).textContent =
+            file
+            ? `الحجم: ${formatBytes(file.size)}`
+            : "";
+
+    }
+);
+
+
+/* =====================================
+   تغيير ملف المنتج
+===================================== */
+
+gameFileInput.addEventListener(
+    "change",
+    () => {
+
+        updateFileName(
+            gameFileInput,
+            "gameFileNameDisplay"
+        );
+
+
+        const file =
+            gameFileInput.files[0];
+
+
+        document.getElementById(
+            "gameInfo"
+        ).textContent =
+            file
+            ? `الحجم: ${formatBytes(file.size)}`
+            : "";
+
+    }
+);
+
+
+/* =====================================
+   أهم إصلاح
+   منع إعادة تحميل الصفحة
+===================================== */
+
+form.addEventListener(
+    "submit",
+    handleSubmit
+);
+
+
+/* =====================================
+   جعل الدوال متاحة للأزرار
+===================================== */
+
+window.toggleVisibility =
+    toggleVisibility;
+
+window.deleteProduct =
+    deleteProduct;
+
+
+/* =====================================
+   تشغيل المنتجات
+===================================== */
+
+renderAdminTable();
+
+</script>
+
+</body>
+</html>
